@@ -3,7 +3,6 @@ import { store } from '../lib/store'
 import { Ico } from '../components/Ico'
 import { Modal } from '../components/Modal'
 import { StatusTag } from '../components/Tag'
-import { fmt } from '../lib/fmt'
 
 const EMPTY = { plate: '', brand: '', model: '', year: '', km: '', fuel: 'Gasolina', ownerId: '', color: '' }
 const FUELS = ['Gasolina', 'Diesel', 'Híbrido', 'Elétrico', 'GPL']
@@ -102,7 +101,7 @@ export function Vehicles({ data, toast }) {
                     </td>
                     <td>{owner?.name || '—'}</td>
                     <td className="num">{v.year || '—'}</td>
-                    <td className="num">{v.km ? fmt.money(v.km, 'km').replace('€', '').trim() + ' km' : '—'}</td>
+                    <td className="num">{v.km ? `${Number(v.km).toLocaleString('pt-PT')} km` : '—'}</td>
                     <td><span className="tag">{v.fuel}</span></td>
                     <td className="num" style={{ fontSize: 11, color: 'var(--txt-faint)' }}>{jobCount} {jobCount === 1 ? 'ordem' : 'ordens'}</td>
                     <td style={{ textAlign: 'right' }} onClick={e => e.stopPropagation()}>
